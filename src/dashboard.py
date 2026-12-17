@@ -161,7 +161,8 @@ def load_cloud_data(limit: int = 200) -> pd.DataFrame:
                     "harvest_ready": bool(d.get("harvest_ready")),
                 })
         else:
-            rows.append({**base, "size_cm": entry.get("summary", {}).get("avg_size_cm")})
+            summary = entry.get("summary", {})
+            rows.append({**base, "size_cm": summary.get("avg_size_cm") if summary.get("count") else None})
     return _normalize(pd.DataFrame(rows), "Cloud")
 
 
