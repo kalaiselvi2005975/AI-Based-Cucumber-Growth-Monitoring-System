@@ -370,6 +370,8 @@ dash_cfg = {
     **cfg.get("dashboard", {}),
 }
 pred_cfg = cfg["prediction"]
+cfg_angles = [str(a) for a in cfg.get("capture", {}).get("angles", ANGLES)]
+angles = [a for a in ANGLES if a in cfg_angles] + [a for a in cfg_angles if a not in ANGLES]
 target_cm = float(pred_cfg["ideal_harvest_cm"])
 log_path = resolve(cfg["cloud"]["log_file"])
 cloud_ok, cloud_msg = init_firebase(
@@ -383,7 +385,7 @@ with st.sidebar:
     data_mode = st.radio("Data source", ["Local log", "Live cloud"], horizontal=True,
                          help="Live cloud reads Firebase and falls back to the local log if it is unavailable.")
     window = st.selectbox("Time window", ["All data", "Last 24 hours", "Last 7 days", "Last 30 days"])
-    angle_filter = st.multiselect("Camera angles", ANGLES, default=ANGLES)
+    angle_filter = st.multiselect("Camera angles", angles, default=angles)
     st.divider()
     auto_refresh = st.toggle("Auto refresh", value=True)
     refresh_rate = st.slider("Refresh interval (s)", 5, 60, int(dash_cfg["refresh_interval_sec"]), disabled=not auto_refresh)
@@ -483,8 +485,8 @@ def live_dashboard() -> None:
         g[2].metric("Harvest-ready detections", f"{latest.get('ready_share', 0):.0%}" if "ready_share" in latest else "—")
 
     with t_vision:
-        cols = st.columns(3)
-        for col, angle in zip(cols, ANGLES):
+        cols = st.columns(len(angles) or 1)
+        for col, angle in zip(cols, angles):
             with col:
                 img = PROCESSED_DIR / f"latest_{angle}.jpg"
                 st.markdown(f'<div class="section-title">{angle} camera</div>', unsafe_allow_html=True)
