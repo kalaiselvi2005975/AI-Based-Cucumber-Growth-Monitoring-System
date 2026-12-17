@@ -108,7 +108,7 @@ def _normalize(df: pd.DataFrame, source: str) -> pd.DataFrame:
     return df.reset_index(drop=True)
 
 
-@st.cache_data(show_spinner=False)
+@st.cache_data(show_spinner=False, max_entries=2)
 def load_local_data(path: str, mtime_key: float) -> pd.DataFrame:
     p = Path(path)
     if not p.exists():
