@@ -101,6 +101,9 @@ def _normalize(df: pd.DataFrame, source: str) -> pd.DataFrame:
     df = df.dropna(subset=["timestamp"]).sort_values("timestamp")
     if "harvest_ready" in df:
         df["harvest_ready"] = df["harvest_ready"].astype(str).str.lower().eq("true")
+    for col in ("temperature_c", "humidity_percent", "size_cm", "confidence", "days_to_harvest"):
+        if col in df:
+            df[col] = pd.to_numeric(df[col], errors="coerce")
     df["source"] = source
     return df.reset_index(drop=True)
 
@@ -185,6 +188,7 @@ def summarize_runs(df: pd.DataFrame) -> pd.DataFrame:
 
 # -------------------------------------------------------------- calculations
 def growth_rate_cm_per_day(runs: pd.DataFrame) -> float | None:
+    runs = runs.dropna(subset=["size_cm"])
     if len(runs) < 3:
         return None
     days = (runs["timestamp"] - runs["timestamp"].iloc[0]).dt.total_seconds() / 86400
