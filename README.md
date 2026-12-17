@@ -125,6 +125,19 @@ or directly:
 python -m src.main
 ```
 
+### Dashboard (Cucumber Master Hub)
+
+```powershell
+START_DASHBOARD.bat
+# or
+streamlit run src/dashboard.py
+```
+
+Features: live KPI cards with deltas, harvest readiness gauge and forecast, climate chart with optimal bands,
+smart alerts (heat stress, fungal risk, low AI confidence, stale data), per-angle analytics, daily summary,
+filterable history with CSV export, and ThingSpeak/Firebase integration. Auto refresh only reruns the live panel.
+Tune thresholds under `dashboard:` in `configs/settings.yaml`.
+
 ## 5) Expected Output
 
 Typical run output:
