@@ -427,7 +427,7 @@ def live_dashboard() -> None:
     if window in WINDOWS:
         df = df[df["timestamp"] >= df["timestamp"].max() - WINDOWS[window]]
     if "angle" in df and df["angle"].notna().any():
-        df = df[df["angle"].isin(angle_filter)]
+        df = df[df["angle"].isin(angle_filter) | df["angle"].isna()]
     if df.empty:
         st.warning("No readings match the selected filters.")
         return
