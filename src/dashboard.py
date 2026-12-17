@@ -89,7 +89,7 @@ def mtime(path: Path) -> float:
 
 
 @st.cache_data(show_spinner=False)
-def load_settings(_mtime: float) -> dict:
+def load_settings(mtime_key: float) -> dict:
     with SETTINGS_PATH.open(encoding="utf-8") as f:
         return yaml.safe_load(f)
 
@@ -106,7 +106,7 @@ def _normalize(df: pd.DataFrame, source: str) -> pd.DataFrame:
 
 
 @st.cache_data(show_spinner=False)
-def load_local_data(path: str, _mtime: float) -> pd.DataFrame:
+def load_local_data(path: str, mtime_key: float) -> pd.DataFrame:
     p = Path(path)
     if not p.exists():
         return pd.DataFrame()
