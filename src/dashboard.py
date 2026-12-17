@@ -209,7 +209,7 @@ def in_band(series: pd.Series, band: tuple[float, float]) -> pd.Series:
 
 
 def humanize(delta: timedelta) -> str:
-    secs = int(delta.total_seconds())
+    secs = max(int(delta.total_seconds()), 0)
     if secs < 60:
         return f"{secs}s ago"
     if secs < 3600:
