@@ -396,7 +396,7 @@ with st.sidebar:
     auto_refresh = st.toggle("Auto refresh", value=True)
     refresh_rate = st.slider("Refresh interval (s)", 5, 60, int(dash_cfg["refresh_interval_sec"]), disabled=not auto_refresh)
     st.divider()
-    st.caption("Firebase: " + ("connected" if cloud_ok else cloud_msg))
+    st.caption("Firebase: " + ("SDK initialized" if cloud_ok else cloud_msg))
     if st.button("Reconnect cloud", use_container_width=True):
         init_firebase.clear()
         load_cloud_data.clear()
@@ -413,6 +413,12 @@ def live_dashboard() -> None:
         using_cloud = False
         df = load_local_data(str(log_path), mtime(log_path))
     source_label = "Firebase" if using_cloud else "Local log"
+    if using_cloud:
+        cloud_pill = pill("Cloud live", C["accent"])
+    elif cloud_ok:
+        cloud_pill = pill("Cloud: no data" if data_mode == "Live cloud" else "Cloud ready", C["amber"] if data_mode == "Live cloud" else C["muted"])
+    else:
+        cloud_pill = pill("Cloud offline", C["red"])
 
     st.markdown(
         f"""<div class="hub-header"><div>
@@ -420,7 +426,7 @@ def live_dashboard() -> None:
         <div class="hub-sub">AI growth monitoring · {cfg['project']['name']}</div></div>
         <div class="pills">
         {pill("Hardware mode" if cfg['project']['mode'] == 'hardware' else "Simulation mode", C['accent'] if cfg['project']['mode'] == 'hardware' else C['muted'])}
-        {pill("Cloud connected" if cloud_ok else "Cloud offline", C['accent'] if cloud_ok else C['red'])}
+        {cloud_pill}
         {pill("Source: " + source_label, C['blue'])}
         {pill("Auto refresh " + (f"{refresh_rate}s" if auto_refresh else "off"), C['amber'] if auto_refresh else C['muted'])}
         </div></div>""",
