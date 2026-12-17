@@ -59,4 +59,3 @@ timestamp,temperature_c,humidity_percent,angle,confidence,size_cm,days_to_harves
 2026-06-18T07:09:56,33.12,86.34,right,0.88,10.17,2,False
 2026-06-18T10:17:17,25.02,57.86,left,0.75,11.05,2,False
 2026-06-18T10:17:17,25.02,57.86,right,0.8,13.4,1,False
-2026-06-18T10:17:18,31.4,74,right,0.97,14.6,1,False
