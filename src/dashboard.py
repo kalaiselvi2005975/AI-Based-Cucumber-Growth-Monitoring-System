@@ -101,6 +101,8 @@ def _normalize(df: pd.DataFrame, source: str) -> pd.DataFrame:
     df = df.dropna(subset=["timestamp"]).sort_values("timestamp")
     if "harvest_ready" in df:
         df["harvest_ready"] = df["harvest_ready"].astype(str).str.lower().eq("true")
+    if "angle" in df:
+        df["angle"] = df["angle"].where(df["angle"].isna(), df["angle"].astype(str))
     for col in ("temperature_c", "humidity_percent", "size_cm", "confidence", "days_to_harvest"):
         if col in df:
             df[col] = pd.to_numeric(df[col], errors="coerce")
