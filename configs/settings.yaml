@@ -40,6 +40,10 @@ dashboard:
   refresh_interval_sec: 10
   show_opencv_masks: true
   thingspeak_channel_id: "3337036"  # Integrated your Channel ID
+  optimal_temp_c: [24, 30]          # Shaded band + alerts
+  optimal_humidity_percent: [60, 80]
+  low_confidence_threshold: 0.6     # Alert when avg AI confidence drops below
+  stale_after_minutes: 60           # Alert when no new readings arrive
 
 alerts:
   blynk_enabled: false
